@@ -1,0 +1,136 @@
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Onest:wght@400;600&display=swap");
+
+:root {
+  --night: #120726;
+  --deep: #1c0b38;
+  --pink: #ff2d95;
+  --cyan: #22e6ff;
+  --sun: #ffc93c;
+  --text: #efe9ff;
+  --muted: #b3a6d6;
+  --line: #3a2466;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--night); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font: 400 1.0625rem/1.6 "Onest", system-ui, sans-serif;
+  background:
+    radial-gradient(60rem 40rem at 50% -10rem, #3a1170 0%, transparent 70%),
+    var(--night);
+}
+
+a { color: var(--cyan); text-underline-offset: 0.2em; }
+a:hover { color: #8ff3ff; }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap { width: min(44rem, 100% - 2.5rem); margin-inline: auto; }
+
+/* шапка: логотип + ссылки на документы видны без меню (требование TikTok) */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.25rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text);
+  text-decoration: none;
+  font: 800 1rem/1 "Unbounded", sans-serif;
+}
+.brand img { width: 2.25rem; height: 2.25rem; border-radius: 50%; }
+.top nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-size: 0.95rem; }
+
+/* главный экран: живое кольцо с шариками */
+.hero { text-align: center; padding-block: 1rem 3rem; }
+.hero canvas {
+  display: block;
+  width: min(22rem, 80vw);
+  aspect-ratio: 1;
+  margin: 0 auto 1.5rem;
+}
+h1 {
+  margin: 0 0 0.75rem;
+  font: 800 clamp(2.4rem, 8vw, 4rem)/1.05 "Unbounded", sans-serif;
+  letter-spacing: -0.02em;
+  background: linear-gradient(100deg, var(--pink), #9b5cff 50%, var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.lede { margin: 0 auto 1.75rem; max-width: 34rem; color: var(--muted); font-size: 1.15rem; }
+
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  background: var(--sun);
+  color: #2a1400;
+  font-weight: 600;
+  text-decoration: none;
+}
+.button:hover { background: #ffd968; color: #2a1400; }
+
+h2 {
+  margin: 0 0 1rem;
+  font: 500 1.4rem/1.25 "Unbounded", sans-serif;
+}
+section { padding-block: 2rem; border-top: 1px solid var(--line); }
+
+.steps { margin: 0; padding-left: 1.4rem; }
+.steps li { margin-bottom: 0.7rem; padding-left: 0.3rem; }
+.steps li::marker { color: var(--sun); font-weight: 600; }
+
+/* документы */
+.doc h1 { font-size: clamp(2rem, 6vw, 2.8rem); }
+.doc h2 { font-size: 1.15rem; margin-top: 2rem; }
+.doc p, .doc li { color: #ddd5f5; }
+.updated { color: var(--muted); }
+
+footer {
+  margin-top: 3rem;
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+footer nav { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-bottom: 0.5rem; }
+
+/* страница возврата после входа в TikTok */
+.code-box {
+  margin: 1.25rem 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--deep);
+  font: 400 0.95rem/1.5 ui-monospace, Consolas, monospace;
+  word-break: break-all;
+}
+.copy {
+  border: 0;
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  background: var(--sun);
+  color: #2a1400;
+  font: 600 1rem "Onest", sans-serif;
+  cursor: pointer;
+}
+.status { min-height: 1.6em; color: var(--cyan); }
+.error { color: #ff8fbd; }
+
+@media (max-width: 40rem) {
+  .top { flex-direction: column; align-items: flex-start; }
+}

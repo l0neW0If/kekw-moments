@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KEKW Moments — Twitch highlights for TikTok</title>
+  <meta name="description" content="KEKW Moments turns the best moments of Twitch streams into short vertical videos for TikTok.">
+  <link rel="icon" href="assets/avatar.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="./"><img src="assets/avatar.png" alt="">KEKW Moments</a>
+    <nav aria-label="Legal">
+      <a href="privacy/">Privacy Policy</a>
+      <a href="terms/">Terms of Service</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <canvas id="balls" aria-hidden="true"></canvas>
+      <h1>KEKW Moments</h1>
+      <p class="lede">The funniest and loudest moments from Twitch streams, cut into short vertical videos for TikTok.</p>
+      <a class="button" href="https://www.tiktok.com/@kekw.moments">Watch on TikTok</a>
+    </div>
+
+    <section>
+      <h2>How a clip is made</h2>
+      <ol class="steps">
+        <li>The app watches a live Twitch stream we have permission to clip.</li>
+        <li>When chat suddenly explodes with laughter or the streamer gets loud, it marks the moment.</li>
+        <li>Speech is transcribed and a language model decides whether the moment is worth a clip, where it starts and ends, and writes a caption.</li>
+        <li>The clip is rendered as a 9:16 video with subtitles and an animated background.</li>
+        <li>The video is sent to our own TikTok account through the official TikTok Content Posting API. A person reviews it and publishes it from the TikTok app.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Who it is for</h2>
+      <p>KEKW Moments posts only to its own TikTok account, @kekw.moments. It does not post on behalf of other TikTok users and does not collect data about viewers.</p>
+      <p>We clip streamers who allow it and always credit the original channel in the caption. A streamer who wants their clips removed can message us on TikTok and we will take them down.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <nav aria-label="Footer">
+      <a href="privacy/">Privacy Policy</a>
+      <a href="terms/">Terms of Service</a>
+      <a href="https://www.tiktok.com/@kekw.moments">TikTok @kekw.moments</a>
+    </nav>
+    <p>KEKW Moments is a fan project and is not affiliated with Twitch or TikTok.</p>
+  </footer>
+
+  <script src="assets/balls.js"></script>
+</body>
+</html>

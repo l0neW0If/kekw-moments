@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Вход в TikTok — KEKW Moments</title>
+  <link rel="icon" href="../assets/avatar.png">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="../"><img src="../assets/avatar.png" alt="">KEKW Moments</a>
+  </header>
+
+  <main class="wrap doc">
+    <h1 id="title">Вход в TikTok</h1>
+    <p id="hint">Скопируйте адрес и вставьте его в окно программы, где запущена команда <code>tiktok-auth</code>.</p>
+    <div class="code-box" id="url"></div>
+    <button class="copy" id="copy" type="button">Скопировать адрес</button>
+    <p class="status" id="status" role="status"></p>
+  </main>
+
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const urlBox = document.getElementById("url");
+      const copy = document.getElementById("copy");
+      const status = document.getElementById("status");
+      const err = params.get("error");
+
+      if (err) {
+        document.getElementById("title").textContent = "TikTok не дал доступ";
+        document.getElementById("hint").textContent =
+          "Причина: " + (params.get("error_description") || err) +
+          ". Запустите tiktok-auth ещё раз и нажмите «Разрешить».";
+        document.getElementById("hint").className = "error";
+        urlBox.hidden = true;
+        copy.hidden = true;
+        return;
+      }
+      if (!params.get("code")) {
+        document.getElementById("title").textContent = "Здесь пока пусто";
+        document.getElementById("hint").textContent =
+          "Эта страница открывается сама после входа в TikTok. Запустите команду tiktok-auth и откройте ссылку, которую она покажет.";
+        urlBox.hidden = true;
+        copy.hidden = true;
+        return;
+      }
+
+      urlBox.textContent = location.href;
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(location.href);
+          status.textContent = "Скопировано. Вставьте в программу и нажмите Enter.";
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(urlBox);
+          getSelection().removeAllRanges();
+          getSelection().addRange(range);
+          status.textContent = "Адрес выделен — нажмите Ctrl+C.";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
